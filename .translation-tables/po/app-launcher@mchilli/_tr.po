@@ -1,0 +1,75 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Serkan ÖNDER <serkanonder@outlook.com>, 2021.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2021-09-16 20:04+0200\n"
+"PO-Revision-Date: 2021-08-03 12:58+0300\n"
+"Last-Translator: Serkan ÖNDER <serkanonder@outlook.com>\n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.3\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: applet.js:647 applet.js:891
+msgid "Delete"
+msgstr ""
+
+#: applet.js:648 applet.js:892
+msgid "Edit"
+msgstr ""
+
+#: applet.js:649 applet.js:893
+msgid "Cancel"
+msgstr ""
+
+#: dialogs.py:120
+msgid "The name cannot be empty"
+msgstr ""
+
+#: dialogs.py:125
+msgid "The name is already used"
+msgstr ""
+
+#: dialogs.py:132
+msgid "Valid name"
+msgstr ""
+
+#: dialogs.py:138
+msgid "Valid command"
+msgstr ""
+
+#: dialogs.py:141
+msgid "The command is not valid"
+msgstr ""
+
+#: dialogs.py:158
+msgid "really delete?"
+msgstr ""
+
+#: widgets.py:102
+msgid "Add new entry"
+msgstr ""
+
+#: widgets.py:107
+msgid "Remove selected entry"
+msgstr ""
+
+#: widgets.py:113
+msgid "Edit selected entry"
+msgstr ""
+
+#: widgets.py:119
+msgid "Move selected entry up"
+msgstr ""
+
+#: widgets.py:125
+msgid "Move selected entry down"
+msgstr ""
