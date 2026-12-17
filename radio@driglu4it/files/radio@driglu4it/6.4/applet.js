@@ -6,6 +6,7 @@ const {radioApplet} = require('./radio-applet');
 function main(metadata, orientation, panel_height, instance_id) {
     __meta.instanceId = instance_id
     __meta.orientation = orientation
+    __meta.panelHeight = panel_height
 
     const appletDefinition = getAppletDefinition({applet_id: instance_id})
 

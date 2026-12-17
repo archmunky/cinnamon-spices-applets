@@ -4081,7 +4081,7 @@ const { Applet, AllowedLayout } = imports.ui.applet;
 const { EventType } = imports.gi.Clutter;
 function createAppletContainer(props) {
     const { onClick, onScroll, onMiddleClick, onAppletMovedCallbacks, onRemoved, onRightClick } = props;
-    const applet = new Applet(__meta.orientation, __meta.panel.height, __meta.instanceId);
+    const applet = new Applet(__meta.orientation, __meta.panelHeight, __meta.instanceId);
     let appletReloaded = false;
     applet.on_applet_clicked = () => {
         onClick();
@@ -4681,8 +4681,8 @@ function createPopupMenu(props) {
         const panelSizes = new Map(visiblePanels.map(panel => {
             let width = 0, height = 0;
             if (panel.getIsVisible()) {
-                width = panel.actor.width;
-                height = panel.actor.height;
+                width = panel.actor.get_width();
+                height = panel.actor.get_height();
             }
             return [panel.panelPosition, { width, height }];
         }));
