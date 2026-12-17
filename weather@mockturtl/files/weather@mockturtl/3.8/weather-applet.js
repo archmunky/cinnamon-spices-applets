@@ -21224,8 +21224,8 @@ class WeatherApplet extends TextIconApplet {
         this.set_applet_label(label);
     }
     GetPanelHeight() {
-        var _a, _b;
-        return (_b = (_a = this.panel) === null || _a === void 0 ? void 0 : _a.height) !== null && _b !== void 0 ? _b : 0;
+        var _a;
+        return (_a = this._panelHeight) !== null && _a !== void 0 ? _a : 0;
     }
     GetMaxForecastDays() {
         if (!this.provider)
