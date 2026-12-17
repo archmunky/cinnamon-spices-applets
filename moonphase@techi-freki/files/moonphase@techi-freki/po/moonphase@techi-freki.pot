@@ -196,3 +196,21 @@ msgstr ""
 #. settings-schema.json->updateInterval->description
 msgid "Update interval"
 msgstr ""
+
+msgid "Upcoming Moon Phases"
+msgstr ""
+
+msgid "Display the dates and times of the upcoming moon phases"
+msgstr ""
+
+msgid "Number of upcoming phases to show"
+msgstr ""
+
+msgid "phases"
+msgstr ""
+
+msgid "Popup Settings"
+msgstr ""
+
+msgid "Display the moon rise, transit, and set times (requires geolocation)"
+msgstr ""

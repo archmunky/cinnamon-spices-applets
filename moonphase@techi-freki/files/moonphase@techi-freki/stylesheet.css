@@ -50,3 +50,20 @@
 .align-right {
     text-align: right;
 }
+
+.next-phase-row {
+    padding: 2px 0;
+    spacing: 6px;
+}
+
+.next-phase-date {
+    min-width: 130px;
+}
+
+.next-phase-time {
+    min-width: 70px;
+}
+
+.next-phase-name {
+    min-width: 110px;
+}

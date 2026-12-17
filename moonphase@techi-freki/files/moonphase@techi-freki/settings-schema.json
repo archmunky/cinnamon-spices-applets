@@ -11,6 +11,7 @@
       "sections": [
         "section-general",
         "section-geolocation",
+        "section-popup",
         "section-update"
       ]
     },
@@ -21,9 +22,18 @@
       "keys": [
         "enableGeolocation",
         "latitude",
-        "longitude",
+        "longitude"
+      ]
+    },
+
+    "section-popup": {
+      "type": "section",
+      "title": "Popup Settings",
+      "keys": [
         "enablePopup",
         "showCurrentPhaseInfo",
+        "showNextPhases",
+        "nextPhasesCount",
         "showRiseSet"
       ]
     },
@@ -70,8 +80,7 @@
   "enablePopup": {
     "type": "checkbox",
     "default": false,
-    "description": "Enable popup menu",
-    "dependency": "enableGeolocation"
+    "description": "Enable popup menu"
   },
   "showCurrentPhaseInfo": {
     "type": "checkbox",
@@ -82,8 +91,24 @@
   "showRiseSet": {
     "type": "checkbox",
     "default": false,
-    "description": "Display the moon rise, transit, and set times",
+    "description": "Display the moon rise, transit, and set times (requires geolocation)",
     "dependency": "enablePopup"
+  },
+  "showNextPhases": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Display the dates and times of the upcoming moon phases",
+    "dependency": "enablePopup"
+  },
+  "nextPhasesCount": {
+    "type": "spinbutton",
+    "default": 4,
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "units": "phases",
+    "description": "Number of upcoming phases to show",
+    "dependency": "showNextPhases"
   },
   "showPhaseLabel": {
     "type": "checkbox",

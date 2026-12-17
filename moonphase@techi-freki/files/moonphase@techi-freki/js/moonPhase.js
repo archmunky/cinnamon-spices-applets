@@ -31,7 +31,7 @@ class MoonPhase extends Applet.TextIconApplet {
 
     on_applet_clicked() {
         if (!this.enablePopup) return;
-        if (!this.showCurrentPhaseInfo && !this.showRiseSet) return;
+        if (!this.showCurrentPhaseInfo && !(this.showRiseSet && this.enableGeolocation) && !this.showNextPhases) return;
 
         if (this.popupOpen) {
             this.menu.toggle();
@@ -47,6 +47,9 @@ class MoonPhase extends Applet.TextIconApplet {
     }
 
     buildPopupMenu() {
+        // the menu only exists once the popup has been opened
+        if (!this.menu) return;
+        this.menu.box.destroy_all_children();
         const menu = new Menu(this);
         menu.buildMenu();
     }
