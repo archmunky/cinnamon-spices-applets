@@ -165,7 +165,10 @@ function remove_all_sources() {
   }
 }
 
-module.exports = {
+const Extension = imports.ui.extension;
+
+if (!Extension.getCurrentExtension) {
+  module.exports = {
   _sourceIds,
   timeout_add_seconds,
   timeout_add,
@@ -176,4 +179,5 @@ module.exports = {
   source_exists,
   source_remove,
   remove_all_sources
+}
 }

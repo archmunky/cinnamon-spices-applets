@@ -11,7 +11,8 @@ const Extension = imports.ui.extension;
 function _require(relPath) {
   if (Extension.getCurrentExtension) {
     var Me = Extension.getCurrentExtension();
-    return Me.imports[relPath];
+    return relPath.replace(/^\.\//, "").replace(/\.js$/, "").split("/")
+      .reduce((importer, part) => importer[part], Me.imports);
   } else {
     return require(relPath);
   }
