@@ -2751,6 +2751,8 @@ function createMpvHandler() {
     const initialPlaybackStatus = getPlaybackStatus();
     if (initialPlaybackStatus === 'Stopped')
         currentUrl = null;
+    // mpv only reports volume changes, so read the current volume when it is already running (e.g. after a Cinnamon restart)
+    lastVolume = getVolume();
     let currentLength = getLength(); // in seconds
     let positionTimerId = null;
     let bufferExceeded = false;
@@ -2784,7 +2786,8 @@ function createMpvHandler() {
         seekListenerId && mediaServerPlayer.disconnectSignal(seekListenerId);
         mediaPropsListenerId = seekListenerId = currentUrl = null;
         playbackStatusChangeHandler.forEach(handler => handler('Stopped'));
-        settingsObject.lastVolume = lastVolume;
+        if (lastVolume != null)
+            settingsObject.lastVolume = lastVolume;
     }
     function deactivateAllListener() {
         if (nameOwnerSignalId)

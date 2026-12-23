@@ -61,7 +61,7 @@ function createMpvHandler() {
     const lastUrl = settingsObject.lastUrl
 
     // this is a workaround for now. Optimally the lastVolume should be saved persistently each time the volume is changed but this lead to significant performance issue on scrolling at the moment. However this shouldn't be the case as it is no problem to log the volume each time the volume changes (so it is a problem in the config implementation). As a workaround the volume is only saved persistently when the radio stops but the volume obviously can't be received anymore from dbus when the player has been already stopped ... 
-    let lastVolume: number
+    let lastVolume: number | null = null
 
 
     const dbus = getDBus()
@@ -104,6 +104,9 @@ function createMpvHandler() {
     const initialPlaybackStatus = getPlaybackStatus()
     if (initialPlaybackStatus === 'Stopped') currentUrl = null
 
+    // mpv only reports volume changes, so read the current volume when it is already running (e.g. after a Cinnamon restart)
+    lastVolume = getVolume()
+
     let currentLength: number = getLength() // in seconds
     let positionTimerId: ReturnType<typeof setInterval> | null = null
 
@@ -145,7 +148,7 @@ function createMpvHandler() {
         seekListenerId && mediaServerPlayer.disconnectSignal(seekListenerId)
         mediaPropsListenerId = seekListenerId = currentUrl = null
         playbackStatusChangeHandler.forEach(handler => handler('Stopped'))
-        settingsObject.lastVolume = lastVolume
+        if (lastVolume != null) settingsObject.lastVolume = lastVolume
     }
 
     function deactivateAllListener(): void {

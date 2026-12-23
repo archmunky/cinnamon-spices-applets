@@ -83,6 +83,13 @@ Commit: `a39b06b1`
   sizes with `get_width()` and `get_height()`. Only the `6.4` version folder
   changed.
 
+- **Problem:** if the radio was already playing when the applet loaded (for example
+  after a Cinnamon restart) and was stopped without changing the volume, the
+  remembered volume was lost and Cinnamon logged "No value field in setting
+  'last-volume'".
+- **Fix:** the applet reads the current volume when it loads, and never saves an
+  empty one. Fixed in the `6.4` folder and in `src`.
+
 Commit: `5a250d51`
 
 ## Weather
