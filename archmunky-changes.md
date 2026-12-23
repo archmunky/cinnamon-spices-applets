@@ -47,14 +47,16 @@ merge cleanly.
   last quarter moons in date order, each with an icon, date and time. Shows 4 by
   default, adjustable from 1 to 12, and can be turned off. Times are calculated
   with Meeus' *Astronomical Algorithms* method, accurate to about a minute.
-- **New/Full-only label:** an optional setting that shows "New" or "Full" in the
-  panel at those phases and no text otherwise. It overrides the other label
-  settings and is off by default.
+- **Short labels:** the panel label can show only "New" and "Full" at those
+  phases, or "New", "Waxing", "Full" and "Waning".
 
 **Changed**
 
 - The popup no longer needs geolocation. Only the rise, transit and set times do.
 - Popup options have their own "Popup Settings" section.
+- One "Label" menu replaces the label checkboxes: no label (default), New and
+  Full only, New/Waxing/Full/Waning, or full phase names. The label can no longer
+  show the illumination percentage; the tooltip and popup still can.
 
 **Fixed**
 

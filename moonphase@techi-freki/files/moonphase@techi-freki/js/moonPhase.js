@@ -66,7 +66,6 @@ var MoonPhase = class MoonPhase extends Applet.TextIconApplet {
         }
 
         this.moon = new Moon(this);
-        const phaseLabel = this._createPhaseLabel(this.showNameLabel, this.showPercentageLabel);
         const phaseTooltip = this._createPhaseTooltip(this.showPhaseTooltip, this.showPercentageTooltip);
         this.set_applet_icon_symbolic_name(this.moon.currentPhaseIcon);
 
@@ -76,25 +75,21 @@ var MoonPhase = class MoonPhase extends Applet.TextIconApplet {
             this.set_applet_tooltip('');
         }
 
-        if (this.showNewFullLabel) {
-            this.set_applet_label(this._createNewFullLabel());
-        } else if (this.showPhaseLabel) {
-            this.set_applet_label(phaseLabel);
-        } else {
-            this.set_applet_label('');
-        }
+        this.set_applet_label(this._createLabel());
 
         this.updateLoopId = Mainloop.timeout_add((this.updateInterval * 1000), Lang.bind(this, this.updateApplet));
     }
 
-    _createPhaseLabel(showNameLabel, showPercentageLabel) {
-        return this._createAppletDisplay(showNameLabel, showPercentageLabel);
-    }
+    _createLabel() {
+        const { age, currentPhaseName } = this.moon;
 
-    // "New" / "Full" on the days the phase name is New Moon / Full Moon, empty otherwise
-    _createNewFullLabel() {
-        if (this.moon.age === 0) return this.moon._('New');
-        if (this.moon.age === 14) return this.moon._('Full');
+        if (this.labelMode === 'long') return currentPhaseName;
+        if (this.labelMode === 'none') return '';
+
+        // "New" / "Full" on the days the phase name is New Moon / Full Moon
+        if (age === 0) return this.moon._('New');
+        if (age === 14) return this.moon._('Full');
+        if (this.labelMode === 'short') return age < 14 ? this.moon._('Waxing') : this.moon._('Waning');
         return '';
     }
 

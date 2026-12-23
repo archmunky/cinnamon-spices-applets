@@ -46,10 +46,7 @@
         "showTooltip",
         "showPhaseTooltip",
         "showPercentageTooltip",
-        "showPhaseLabel",
-        "showNameLabel",
-        "showPercentageLabel",
-        "showNewFullLabel"
+        "labelMode"
       ]
     },
     "section-update": {
@@ -111,27 +108,16 @@
     "description": "Number of upcoming phases to show",
     "dependency": "showNextPhases"
   },
-  "showPhaseLabel": {
-    "type": "checkbox",
-    "default": false,
-    "description": "Display the applet label"
-  },
-  "showNameLabel": {
-    "type": "checkbox",
-    "default": true,
-    "description": "Display the name of the moon phase in the label",
-    "dependency": "showPhaseLabel"
-  },
-  "showPercentageLabel": {
-    "type": "checkbox",
-    "default": false,
-    "description": "Display the percentage of the moon phase in the label",
-    "dependency": "showPhaseLabel"
-  },
-  "showNewFullLabel": {
-    "type": "checkbox",
-    "default": false,
-    "description": "Label shows only \"New\" or \"Full\" at new and full moon, and no text otherwise (overrides the label settings above)"
+  "labelMode": {
+    "type": "combobox",
+    "default": "none",
+    "options": {
+      "No label": "none",
+      "New and Full only": "new-full",
+      "New, Waxing, Full, Waning": "short",
+      "Full phase names": "long"
+    },
+    "description": "Label"
   },
   "showTooltip": {
     "type": "checkbox",

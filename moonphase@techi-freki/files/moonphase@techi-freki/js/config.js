@@ -18,10 +18,7 @@ var Config = class Config {
         this.app.settings.bind('showPhaseTooltip', 'showPhaseTooltip', this.updateSettings.bind(this));
         this.app.settings.bind('showPercentageTooltip', 'showPercentageTooltip', this.updateSettings.bind(this));
 
-        this.app.settings.bind('showPhaseLabel', 'showPhaseLabel', this.updateSettings.bind(this));
-        this.app.settings.bind('showNameLabel', 'showNameLabel', this.updateSettings.bind(this));
-        this.app.settings.bind('showPercentageLabel', 'showPercentageLabel', this.updateSettings.bind(this));
-        this.app.settings.bind('showNewFullLabel', 'showNewFullLabel', this.updateSettings.bind(this));
+        this.app.settings.bind('labelMode', 'labelMode', this.updateSettings.bind(this));
 
         this.app.settings.bind('enableGeolocation', 'enableGeolocation', this.updateSettings.bind(this));
         this.app.settings.bind('latitude', 'latitude', this.updateSettings.bind(this));
@@ -43,10 +40,7 @@ var Config = class Config {
         this.app.showPhaseTooltip = this.app.settings.getValue('showPhaseTooltip');
         this.app.showPercentageTooltip = this.app.settings.getValue('showPercentageTooltip');
 
-        this.app.showPhaseLabel = this.app.settings.getValue('showPhaseLabel');
-        this.app.showNameLabel = this.app.settings.getValue('showNameLabel');
-        this.app.showPercentageLabel = this.app.settings.getValue('showPercentageLabel');
-        this.app.showNewFullLabel = this.app.settings.getValue('showNewFullLabel');
+        this.app.labelMode = this.app.settings.getValue('labelMode');
 
         this.app.enableGeolocation = this.app.settings.getValue('enableGeolocation');
         this.app.latitude =  this.app.settings.getValue('latitude');
