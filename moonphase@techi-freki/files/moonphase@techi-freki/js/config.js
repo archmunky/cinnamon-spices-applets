@@ -1,6 +1,12 @@
-const { Moon } = require('./js/moon');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
 
-class Config {
+const { Moon } = _require('./js/moon');
+
+var Config = class Config {
     constructor(app) {
         this.app = app;
     }

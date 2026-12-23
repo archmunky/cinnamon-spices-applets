@@ -1,4 +1,4 @@
-class IconSet {
+var IconSet = class IconSet {
     constructor(
         newMoon,
         waxingCrescent1,
@@ -108,7 +108,7 @@ class IconSet {
     }
 }
 
-class DefaultIconSet extends IconSet {
+var DefaultIconSet = class DefaultIconSet extends IconSet {
     constructor() {
         super(
             `moon-new-symbolic`,
@@ -143,7 +143,7 @@ class DefaultIconSet extends IconSet {
     }
 }
 
-class AltIconSet extends IconSet {
+var AltIconSet = class AltIconSet extends IconSet {
     constructor() {
         super(
             `moon-alt-new-symbolic`,

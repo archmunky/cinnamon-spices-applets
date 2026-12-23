@@ -1,9 +1,15 @@
-const { marginBottom5, margin5 } = require('./js/ui/styles');
-const { UiElement } = require('./js/ui/elements/uiElement');
-const { IconTextElementGenerator } = require('./js/ui/elements/iconTextElementGenerator');
-const { Compass } = require('./js/compass');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
 
-class RiseSetElement extends UiElement {
+const { marginBottom5, margin5 } = _require('./js/ui/styles');
+const { UiElement } = _require('./js/ui/elements/uiElement');
+const { IconTextElementGenerator } = _require('./js/ui/elements/iconTextElementGenerator');
+const { Compass } = _require('./js/compass');
+
+var RiseSetElement = class RiseSetElement extends UiElement {
     constructor(app) {
         super(app);
         this.compass = new Compass(this.app);

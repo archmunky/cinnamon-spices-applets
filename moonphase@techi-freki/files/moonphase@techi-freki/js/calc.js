@@ -1,6 +1,12 @@
-const SunCalc = require('./lib/suncalc3.js');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
 
-class Calculator {
+const { SunCalc } = _require('./lib/suncalc3');
+
+var Calculator = class Calculator {
     constructor(lat, lon, date = new Date()) {
         this.moonDate = date;
         this.observerLat = Number(lat);

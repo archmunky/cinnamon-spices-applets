@@ -1,9 +1,15 @@
-const { HeaderUi } = require('./js/ui/headerUi');
-const { CurrentPhaseUi } = require('./js/ui/currentPhaseUi');
-const { RiseSetUi } = require('./js/ui/riseSetUi');
-const { NextPhasesUi } = require('./js/ui/nextPhasesUi');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
 
-class Menu {
+const { HeaderUi } = _require('./js/ui/headerUi');
+const { CurrentPhaseUi } = _require('./js/ui/currentPhaseUi');
+const { RiseSetUi } = _require('./js/ui/riseSetUi');
+const { NextPhasesUi } = _require('./js/ui/nextPhasesUi');
+
+var Menu = class Menu {
     constructor(app) {
         this.app = app;
     }

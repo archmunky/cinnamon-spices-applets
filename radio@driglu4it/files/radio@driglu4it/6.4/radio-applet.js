@@ -1,3 +1,7 @@
+// Cinnamon 6.8+ deprecates the global __meta; older versions pass it to every module
+var __meta = imports.ui.extension.getCurrentExtension
+    ? imports.ui.extension.getCurrentExtension().meta
+    : __meta;
 var radioApplet;
 /******/ (() => { // webpackBootstrap
 /******/ 	"use strict";

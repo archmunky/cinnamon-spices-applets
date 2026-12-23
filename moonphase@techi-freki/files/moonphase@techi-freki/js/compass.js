@@ -1,5 +1,11 @@
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
+
 const TOLERANCE_MET = 'tolerance met';
-const { Direction } = require('./js/direction');
+const { Direction } = _require('./js/direction');
 
 // translations
 const UUID = 'moonphase@techi-freki';
@@ -7,7 +13,7 @@ const GetText = imports.gettext;
 const { get_home_dir } = imports.gi.GLib;
 GetText.bindtextdomain(UUID, get_home_dir() + "/.local/share/locale");
 
-class Compass {
+var Compass = class Compass {
     constructor(app) {
         this.app = app;
         this.compassDegrees = [

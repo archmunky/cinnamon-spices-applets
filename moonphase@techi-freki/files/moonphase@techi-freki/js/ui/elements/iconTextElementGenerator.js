@@ -1,6 +1,6 @@
 const { BoxLayout, Icon, IconType, Label } = imports.gi.St;
 
-class IconTextElementGenerator {
+var IconTextElementGenerator = class IconTextElementGenerator {
     constructor() {}
 
     generateElement(iconName, iconSize, layouts, rootStyleClass = '', iconStyleClass = '') {

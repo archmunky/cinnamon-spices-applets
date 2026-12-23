@@ -1,9 +1,15 @@
-const { marginBottom5 } = require('./js/ui/styles');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
+
+const { marginBottom5 } = _require('./js/ui/styles');
 const { BoxLayout } = imports.gi.St;
 const { ActorAlign } = imports.gi.Clutter;
-const { UiElement } = require('./js/ui/elements/uiElement');
-const { IconTextElementGenerator } = require('./js/ui/elements/iconTextElementGenerator');
-const { Translator } = require('./js/translator');
+const { UiElement } = _require('./js/ui/elements/uiElement');
+const { IconTextElementGenerator } = _require('./js/ui/elements/iconTextElementGenerator');
+const { Translator } = _require('./js/translator');
 
 // translations
 const UUID = 'moonphase@techi-freki';
@@ -11,7 +17,7 @@ const GetText = imports.gettext;
 const { get_home_dir } = imports.gi.GLib;
 GetText.bindtextdomain(UUID, get_home_dir() + "/.local/share/locale");
 
-class HeaderUi extends UiElement {
+var HeaderUi = class HeaderUi extends UiElement {
     constructor(app) {
         super(app);
         this.actor = new BoxLayout({

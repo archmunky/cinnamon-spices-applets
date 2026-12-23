@@ -1,4 +1,4 @@
-class Direction {
+var Direction = class Direction {
     constructor(tolerance, directionName, iconName) {
         this.tolerance = tolerance;
         this.name = directionName;

@@ -1,5 +1,11 @@
-const { DefaultIconSet, AltIconSet } = require('./js/iconSet');
-const { Calculator } = require('./js/calc');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
+
+const { DefaultIconSet, AltIconSet } = _require('./js/iconSet');
+const { Calculator } = _require('./js/calc');
 
 // translations
 const UUID = 'moonphase@techi-freki';
@@ -7,7 +13,7 @@ const GetText = imports.gettext;
 const { get_home_dir } = imports.gi.GLib;
 GetText.bindtextdomain(UUID, get_home_dir() + "/.local/share/locale");
 
-class Moon {
+var Moon = class Moon {
     constructor(app) {
         this.app = app;
         this.calc = new Calculator(app.latitude, app.longitude);

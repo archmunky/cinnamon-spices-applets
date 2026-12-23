@@ -1,13 +1,19 @@
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
+
 const Applet = imports.ui.applet;
 const { PopupMenuManager } = imports.ui.popupMenu;
 const Mainloop = imports.mainloop;
 const Settings = imports.ui.settings;
 const Lang = imports.lang;
-const { Moon } = require('./js/moon');
-const { Menu } = require('./js/menu');
-const { Config } = require('./js/config');
+const { Moon } = _require('./js/moon');
+const { Menu } = _require('./js/menu');
+const { Config } = _require('./js/config');
 
-class MoonPhase extends Applet.TextIconApplet {
+var MoonPhase = class MoonPhase extends Applet.TextIconApplet {
     constructor(metadata, orientation, panel_height, instance_id) {
         super(orientation, panel_height, instance_id);
 

@@ -1,7 +1,7 @@
 const { get_home_dir } = imports.gi.GLib;
 const GetText = imports.gettext;
 
-class Translator {
+var Translator = class Translator {
     constructor(uuid) {
         this.uuid = uuid;
     }

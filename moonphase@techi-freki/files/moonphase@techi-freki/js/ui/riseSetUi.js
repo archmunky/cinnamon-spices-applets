@@ -1,8 +1,14 @@
-const { IconTextElementGenerator } = require('./js/ui/elements/iconTextElementGenerator');
-const { margin5 } = require('./js/ui/styles');
-const { UiElement } = require('./js/ui/elements/uiElement');
-const { RiseSetElement } = require('./js/ui/elements/riseSetElement');
-const { NoRiseSetElement } = require('./js/ui/elements/noRiseSetElement');
+// Cinnamon 6.8+ imports local modules natively; older versions only have require()
+const Extension = imports.ui.extension;
+const _require = (path) => Extension.getCurrentExtension
+    ? path.replace(/^\.\//, '').split('/').reduce((dir, part) => dir[part], Extension.getCurrentExtension().imports)
+    : require(path);
+
+const { IconTextElementGenerator } = _require('./js/ui/elements/iconTextElementGenerator');
+const { margin5 } = _require('./js/ui/styles');
+const { UiElement } = _require('./js/ui/elements/uiElement');
+const { RiseSetElement } = _require('./js/ui/elements/riseSetElement');
+const { NoRiseSetElement } = _require('./js/ui/elements/noRiseSetElement');
 const { Align, BoxLayout, Label } = imports.gi.St;
 const { ActorAlign } = imports.gi.Clutter
 
@@ -12,7 +18,7 @@ const GetText = imports.gettext;
 const { get_home_dir } = imports.gi.GLib;
 GetText.bindtextdomain(UUID, get_home_dir() + "/.local/share/locale");
 
-class RiseSetUi extends UiElement {
+var RiseSetUi = class RiseSetUi extends UiElement {
     constructor(app) {
         super(app);
         this.actor = new BoxLayout({

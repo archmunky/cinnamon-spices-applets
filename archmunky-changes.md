@@ -28,6 +28,17 @@ applet's settings.
 The folders in this repo keep their original names, so upstream changes still
 merge cleanly.
 
+## Module loading on Cinnamon 6.8 (Moon Phase, Radio++, Weather)
+
+- **Problem:** Cinnamon 6.8 logs deprecation warnings for `require()`,
+  `module.exports` and `__meta`.
+- **Fix:** the applets load their own files through
+  `Extension.getCurrentExtension().imports`, and fall back to `require()` on older
+  versions. Moon Phase's modules now declare their exports with `var`.
+
+**Limitation:** for Radio++ the fix is in the built files in `6.4`, not in
+`webpack.config.js`. Rebuilding from source would undo it.
+
 ## Moon Phase
 
 **Added**

@@ -1,6 +1,6 @@
 const { BoxLayout } = imports.gi.St;
 
-class UiElement {
+var UiElement = class UiElement {
     constructor(app) {
         this.app = app;
         this.actor = new BoxLayout();
