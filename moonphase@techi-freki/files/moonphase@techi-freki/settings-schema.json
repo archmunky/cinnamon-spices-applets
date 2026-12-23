@@ -48,7 +48,8 @@
         "showPercentageTooltip",
         "showPhaseLabel",
         "showNameLabel",
-        "showPercentageLabel"
+        "showPercentageLabel",
+        "showNewFullLabel"
       ]
     },
     "section-update": {
@@ -126,6 +127,11 @@
     "default": false,
     "description": "Display the percentage of the moon phase in the label",
     "dependency": "showPhaseLabel"
+  },
+  "showNewFullLabel": {
+    "type": "checkbox",
+    "default": false,
+    "description": "Label shows only \"New\" or \"Full\" at new and full moon, and no text otherwise (overrides the label settings above)"
   },
   "showTooltip": {
     "type": "checkbox",

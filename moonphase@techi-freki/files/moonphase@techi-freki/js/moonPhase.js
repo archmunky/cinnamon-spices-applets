@@ -70,7 +70,9 @@ class MoonPhase extends Applet.TextIconApplet {
             this.set_applet_tooltip('');
         }
 
-        if (this.showPhaseLabel) {
+        if (this.showNewFullLabel) {
+            this.set_applet_label(this._createNewFullLabel());
+        } else if (this.showPhaseLabel) {
             this.set_applet_label(phaseLabel);
         } else {
             this.set_applet_label('');
@@ -81,6 +83,13 @@ class MoonPhase extends Applet.TextIconApplet {
 
     _createPhaseLabel(showNameLabel, showPercentageLabel) {
         return this._createAppletDisplay(showNameLabel, showPercentageLabel);
+    }
+
+    // "New" / "Full" on the days the phase name is New Moon / Full Moon, empty otherwise
+    _createNewFullLabel() {
+        if (this.moon.age === 0) return this.moon._('New');
+        if (this.moon.age === 14) return this.moon._('Full');
+        return '';
     }
 
     _createPhaseTooltip(showPhaseTooltip, showPercentageTooltip) {
